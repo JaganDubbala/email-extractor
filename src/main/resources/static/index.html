@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Extractor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Email Extractor</h1>
+    <p class="subtitle">Paste any text and get every email address in it.</p>
+
+    <section class="card">
+      <label for="sourceName">Source name</label>
+      <input id="sourceName" type="text" placeholder="e.g. Contact page">
+
+      <label for="text">Text</label>
+      <textarea id="text" rows="8" placeholder="Paste text containing emails here..."></textarea>
+
+      <button id="extractBtn">Extract emails</button>
+      <p id="message" class="message"></p>
+      
+    <section class="card">
+  <label for="fileInput">Or upload up to 10 files (PDF, DOCX, DOC, TXT)</label>
+  <input id="fileInput" type="file" multiple accept=".pdf,.docx,.doc,.txt">
+  <p id="fileCount" class="message"></p>
+  <button id="uploadBtn">Upload and extract</button>
+		</section>
+
+    <section class="card" id="resultCard" hidden>
+      <div class="result-head">
+        <h2 id="resultTitle"></h2>
+        <button id="copyBtn" class="secondary">Copy all</button>
+      </div>
+      
+      <div class="downloads">
+  <span>Download all:</span>
+  <button class="secondary" data-format="csv">CSV</button>
+  <button class="secondary" data-format="txt">TXT</button>
+  <button class="secondary" data-format="docx">Word</button>
+  <button class="secondary" data-format="pdf">PDF</button>
+		</div>
+      <ul id="emailList"></ul>
+    </section>
+
+    <section class="card">
+      <label for="lookupId">Find a saved result by ID</label>
+      <div class="row">
+        <input id="lookupId" type="number" min="1" placeholder="e.g. 1">
+        <button id="lookupBtn" class="secondary">Load</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
